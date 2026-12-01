@@ -7,7 +7,7 @@
 		"start": "wp-scripts start src/gift-wrap-blocks.js --output-path=assets/js"
 	},
 	"devDependencies": {
-		"@wordpress/dependency-extraction-webpack-plugin": "^7.1.0",
-		"@wordpress/scripts": "^37.1.0"
+		"@wordpress/dependency-extraction-webpack-plugin": "^7.2.0",
+		"@wordpress/scripts": "^37.2.0"
 	}
 }
