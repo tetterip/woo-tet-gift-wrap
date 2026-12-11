@@ -12,7 +12,7 @@ fee is added to the order and the gift wrap choice is stored on the order for th
 |---|---|
 | Checkout checkbox | Classic checkout: action hook chosen by the position setting (`Tet_Gift_Wrap_Settings::CLASSIC_POSITIONS`). Block checkout: React component via `registerPlugin`, rendered in `ExperimentalOrderMeta` or portalled next to a checkout section (position setting) |
 | Gift wrap fee | Added as a cart fee via `woocommerce_cart_calculate_fees`; reads from WC session so it works for both checkout types |
-| Optional gift note | A short textarea that slides in when the checkbox is ticked (max 200 chars) |
+| Optional gift note | A short textarea that slides in when the checkbox is ticked (max 200 chars, `maxlength` + `Tet_Gift_Wrap_Checkout::clean_note()` on the server) |
 | Order meta | `_tet_gift_wrap` (yes/no) and `_tet_gift_wrap_note` stored on the WC_Order |
 | Admin orders list | "Gift wrap" column (after status) + With / Without filter, HPOS and legacy posts (`class-gift-wrap-orders-list.php`) |
 | Admin order view | `ttrp-badge--success/neutral` badge + note shown below the billing address; uses shared `ttrp-order-panel` from `assets/ttrp-admin.css` |
@@ -46,6 +46,7 @@ languages/
   tet-gift-wrap-el.po / .mo         Greek translation (loaded on `init` via load_plugin_textdomain)
 package.json                        Build tooling (@wordpress/scripts)
 webpack.config.js                   Extends @wordpress/scripts webpack config with @woocommerce/* externals
+tests/                              run.php + stubs.php: php tests/run.php (settings, price, fee, session, order meta); CI .github/workflows/tests.yml
 tools/i18n/                         el.mjs (Greek strings), extract.mjs, build.mjs: regenerate POT/PO/MO with Node (not shipped)
 release.sh                          Packages a clean distribution ZIP (runtime files only)
 .github/workflows/release.yml       GitHub Actions: runs release.sh and publishes a GitHub release on v* tags
@@ -245,4 +246,4 @@ Proposals from a suite-wide review, **not yet approved or scheduled** — discus
 2. Multiple wrap styles with different prices.
 3. Per-item wrapping instead of whole order.
 4. Printable gift-note slip without prices, for packing.
-- **Tests + CI (suite item S1)** — port the zero-dependency runner (`tests/run.php`, `tests/stubs.php`) and `.github/workflows/tests.yml` (PHP lint + tests on 7.4 / 8.1 / 8.2) from `woo-tet-acs-tracking`. Extract pure logic into testable functions first; aim for 10–20 tests on the decisions that matter.
+- ~~Tests + CI (suite item S1)~~ — shipped in 1.3.3.

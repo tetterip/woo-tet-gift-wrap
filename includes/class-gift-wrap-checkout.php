@@ -103,13 +103,29 @@ class Tet_Gift_Wrap_Checkout {
 		self::store_in_session( $fields );
 	}
 
+	/** Longest gift note, in characters (the field's maxlength; enforced here too). */
+	const NOTE_MAX = 200;
+
+	/**
+	 * A gift note as stored: sanitized and cut to NOTE_MAX characters, since the
+	 * browser's maxlength is easy to bypass (e.g. through the Store API).
+	 *
+	 * @param mixed $note
+	 */
+	public static function clean_note( $note ): string {
+		if ( ! is_scalar( $note ) ) {
+			return '';
+		}
+		return mb_substr( sanitize_textarea_field( (string) $note ), 0, self::NOTE_MAX );
+	}
+
 	/**
 	 * @param array $fields Checkout form fields, already unslashed.
 	 */
 	private static function store_in_session( array $fields ): void {
 		$checked = ! empty( $fields['tet_gift_wrap'] );
 		$note    = $checked && isset( $fields['tet_gift_wrap_note'] )
-			? sanitize_textarea_field( (string) $fields['tet_gift_wrap_note'] )
+			? self::clean_note( $fields['tet_gift_wrap_note'] )
 			: '';
 		WC()->session->set( 'tet_gift_wrap', $checked );
 		WC()->session->set( 'tet_gift_wrap_note', $note );
@@ -220,7 +236,7 @@ class Tet_Gift_Wrap_Checkout {
 
 		if ( $checked && Tet_Gift_Wrap_Settings::is_note_enabled() ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$note = isset( $_POST['tet_gift_wrap_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['tet_gift_wrap_note'] ) ) : '';
+			$note = isset( $_POST['tet_gift_wrap_note'] ) ? self::clean_note( wp_unslash( $_POST['tet_gift_wrap_note'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in clean_note().
 			$order->update_meta_data( '_tet_gift_wrap_note', $note );
 		}
 

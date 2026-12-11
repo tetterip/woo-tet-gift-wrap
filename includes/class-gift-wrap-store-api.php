@@ -101,7 +101,7 @@ class Tet_Gift_Wrap_Store_Api {
 		WC()->session->set( 'tet_gift_wrap', $checked );
 
 		$note = $checked && isset( $data['gift_wrap_note'] )
-			? sanitize_textarea_field( wp_unslash( $data['gift_wrap_note'] ) )
+			? Tet_Gift_Wrap_Checkout::clean_note( wp_unslash( $data['gift_wrap_note'] ) )
 			: '';
 		WC()->session->set( 'tet_gift_wrap_note', $note );
 	}
