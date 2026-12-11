@@ -5,7 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.3.2] - 2026-12-08
+## [1.3.3] - 2026-12-11
+
+### Fixed
+- The gift note's 200-character limit was only the field's `maxlength`, so a longer note could still be saved (for example through the Store API). It is now cut to 200 characters on the server too, in both checkouts.
+
+### Added
+- Automated tests (`php tests/run.php`, 47 checks): settings fallbacks, the price and "Free above" (incl. tax), the price label, the fee for both checkouts (session, classic submit with the box unticked), the checkout refresh `post_data`, the Store API session and order meta, and the note limit. GitHub Actions runs them with a PHP lint on PHP 8.0 / 8.2 / 8.4, plus a JavaScript syntax check. Tests are not part of the release zip.
+ - 2026-12-08
 
 ### Changed
 - Tested up to WordPress 7.2 (WooCommerce stays at 11.3: 11.4 is not out yet). Checked against the WordPress 7.2 changes that touch plugins (SVG admin menu and admin bar icons, jQuery Migrate 3.6 ahead of jQuery 4, script loader and REST API changes, client-side media processing).
